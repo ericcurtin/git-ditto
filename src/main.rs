@@ -18,19 +18,25 @@ enum Endpoint {
 #[command(about = "Git commit with AI-generated commit messages", long_about = None)]
 struct Args {
     /// AI endpoint to use
-    #[arg(short, long, value_enum, default_value = "ollama")]
+    #[arg(
+        short,
+        long,
+        value_enum,
+        default_value = "ollama",
+        env = "GIT_DITTO_ENDPOINT"
+    )]
     endpoint: Endpoint,
 
     /// API endpoint URL
-    #[arg(long)]
+    #[arg(long, env = "GIT_DITTO_URL")]
     url: Option<String>,
 
     /// API key (for endpoints that require it)
-    #[arg(long)]
+    #[arg(long, env = "GIT_DITTO_API_KEY")]
     api_key: Option<String>,
 
     /// Model name to use
-    #[arg(short, long)]
+    #[arg(short, long, env = "GIT_DITTO_MODEL")]
     model: Option<String>,
 }
 
@@ -160,7 +166,7 @@ fn generate_openai(args: &Args, prompt: &str) -> Result<String> {
             .url
             .as_deref()
             .unwrap_or("http://localhost:5000/v1/chat/completions"),
-        _ => unreachable!(),
+        Endpoint::Ollama => unreachable!("Ollama uses generate_ollama function"),
     };
 
     let model = args.model.as_deref().unwrap_or("gpt-4o-mini");

@@ -107,6 +107,7 @@ You can set up environment variables for convenience:
 export GIT_DITTO_ENDPOINT=openai
 export GIT_DITTO_API_KEY=sk-...
 export GIT_DITTO_MODEL=gpt-4o-mini
+export GIT_DITTO_URL=https://api.openai.com/v1/chat/completions  # Optional
 ```
 
 ## Development
