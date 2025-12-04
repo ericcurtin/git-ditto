@@ -194,7 +194,9 @@ fn generate_openai(args: &Args, prompt: &str) -> Result<String> {
 
     if !response.status().is_success() {
         let status = response.status();
-        let body = response.text().unwrap_or_default();
+        let body = response
+            .text()
+            .unwrap_or_else(|_| "Unable to read response body".to_string());
         anyhow::bail!("API request failed: {} - {}", status, body);
     }
 
